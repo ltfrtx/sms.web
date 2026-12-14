@@ -1,0 +1,11 @@
+{
+  "name": "bettersms-ipad-local",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Local-first iPad app and fixed school API proxy; fictional-only development tests",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "node --check src/app.js && node --check api/school.js && for f in src/lib/*.js; do node --check \"$f\" || exit; done",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

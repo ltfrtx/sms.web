@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f9fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Better.SMS">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Better.SMS · Website</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<svg class="liquid-definitions" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="liquid-lens-mobile" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="liquid-map-mobile" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="liquid-map"></feImage><feDisplacementMap in="SourceGraphic" in2="liquid-map" scale="8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</defs></svg>
+<div class="app-shell">
+ <div class="page">
+  <header class="topbar header">
+   <div class="header-main">
+    <div class="header-title-group"><div class="brand"><img class="brand-mark" src="data:image/png;base64,/*__ICON128__*/" alt=""><div><button type="button" id="brand-title" aria-expanded="false" aria-controls="brand-version-info">Better.SMS</button><div id="brand-version-info" hidden>Website 1.5.0 · 介面參考插件 1.20.0</div></div></div></div>
+    <nav class="header-breadcrumb" aria-label="目前頁面"><span>BetterSMS</span><span aria-hidden="true">/</span><strong id="header-page">功課</strong><span aria-hidden="true">/</span><span id="total-count" class="badge">—</span></nav>
+   </div>
+   <div class="top-actions sync-actions">
+    <details id="status-details" class="status-wrap"><summary id="status-summary" aria-label="資料狀態：尚未載入；查看詳情及提示"><span class="status-dot"></span><span id="status-label">尚未載入</span><span id="status-icon" class="status-icon" hidden aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 18 17H2zM10 7v4.5M10 14v.1"/></svg><span id="status-count"></span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+     <div class="status-popover" role="region" aria-label="資料狀態及分類提示"><h2>同步詳情及警告</h2><p id="status-detail">尚未載入資料。</p><p id="status-updated">最後更新：—</p><p id="status-range">載入範圍：—</p><div id="warning-groups"></div><a href="https://sms.twghlkss.edu.hk/student/records.php?feature=homework" target="_blank" rel="noopener noreferrer">開啟 SMS ↗</a></div>
+    </details>
+    <button id="open-sync" class="button secondary refresh-button" type="button" aria-label="刷新資料"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.1 8A6.3 6.3 0 0 0 5.5 5.3L3.7 7.1M3.7 3.9v3.2h3.2M3.9 12a6.3 6.3 0 0 0 10.6 2.7l1.8-1.8m0 3.2v-3.2h-3.2"/></svg><span>刷新</span></button>
+   </div>
+   <span id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+  </header>
+  <main id="home">
+   <details id="profile-dialog" class="quick-filter-row"><summary id="profile-button" class="date-summary"><span>日期及選科 <span id="filter-summary" class="date-current">全部已載入 · 全部科目</span></span><span aria-hidden="true">▼</span></summary>
+    <div class="quick-filter-panel">
+     <h2>日期篩選</h2>
+     <div class="date-filter-group" role="group" aria-label="日期篩選">
+      <button type="button" class="date-btn" data-date-filter="ALL">全部已載入</button><button type="button" class="date-btn" data-date-filter="TODAY">今天</button><button type="button" class="date-btn" data-date-filter="TOMORROW">明天</button><button type="button" class="date-btn" data-date-filter="NEXT_SCHOOL_DAY" title="只跳過週末，未計算學校或公眾假期">下個上學天</button><button type="button" class="date-btn" data-date-filter="NEXT_7_DAYS">未來 7 天</button><button type="button" class="date-btn" data-date-filter="NEXT_WEEK">下星期</button>
+     </div>
+     <div class="custom-date-row"><label for="custom-date">指定日期：</label><input id="custom-date" type="date"><button id="apply-custom-date" type="button" class="button secondary">查看該日</button><button id="clear-filter" class="text-button" type="button" hidden>清除日期</button></div>
+     <h2>選科設定</h2>
+     <div id="profile-fields" class="field-grid">
+      <div class="field"><label for="math-group">Math Group</label><select id="math-group"><option value="ALL">全部組別（未設定）</option><option value="Gp1">Group 1</option><option value="Gp2">Group 2</option><option value="Gp3">Group 3</option><option value="Gp4">Group 4</option><option value="Gp5">Group 5</option><option value="Gp6">Group 6</option></select></div>
+      <div class="field"><label for="profile-x1">X1</label><select id="profile-x1"><option value="ALL">全部 X1（未設定）</option><option value="PHY">Physics (LWY)</option><option value="CHEM">Chemistry (LCO)</option><option value="HIST">History (TKY)</option><option value="CHIS">Chinese History (HKC)</option><option value="JAP">Japanese (ATH)</option><option value="ECON">Economics (TYN)</option></select></div>
+      <div class="field"><label for="profile-x2">X2</label><select id="profile-x2"><option value="ALL">全部 X2（未設定）</option><option value="BAFS">BAFS (TPY)</option><option value="BIO">Biology (YSL)</option><option value="CHEM">Chemistry (PTW)</option><option value="CHIS">Chinese History (WCL)</option><option value="TH">THS (CLY)</option><option value="VA">Visual Arts (LNF)</option></select></div>
+      <div class="field"><label for="profile-x3">X3</label><select id="profile-x3"><option value="ALL">全部 X3（未設定）</option><option value="BIO">Biology (NWK)</option><option value="ECON">Economics (LYK)</option><option value="GEOG">Geography (LHH)</option><option value="HIST">History (ATH)</option><option value="ICT">ICT (YMT)</option><option value="PHY">Physics (FHM)</option></select></div>
+     </div>
+     <p class="fine">選擇即時套用；未能確認的分類會保留並提示。下個上學天只跳過週末。</p>
+    </div>
+   </details>
+   <nav class="mobile-nav glass-nav list-tabs" id="list-tabs" aria-label="主要頁面"><span id="mobile-liquid" class="liquid-glass-indicator" aria-hidden="true"></span>
+    <button type="button" data-tab="homework" id="tab-homework" class="active" aria-current="page"><span id="homework-tab-label">功課</span> <span id="nav-homework-count" class="tab-count">—</span></button>
+    <button type="button" data-tab="reminders" id="tab-reminders">提醒 <span id="nav-reminders-count" class="tab-count">—</span></button>
+    <button type="button" data-tab="analysis" id="tab-analysis">時間分析</button>
+    <button type="button" data-tab="calendar" id="tab-calendar">月曆</button>
+   </nav>
+   <div id="sync-loading" class="sync-loading" role="status" aria-live="polite" aria-atomic="true" hidden><span class="spinner-arc" aria-hidden="true"></span><span>正在同步…</span></div>
+   <section class="workspace" aria-labelledby="section-title"><h1 id="section-title" class="sr-only">功課清單</h1><div id="content" class="content" aria-live="polite"></div></section>
+  </main>
+ </div>
+</div>
+<button id="open-about" class="settings-button" type="button" aria-label="Better.SMS 設定" aria-controls="about-dialog" aria-haspopup="dialog" aria-expanded="false" title="Better.SMS 設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10m4 0h2M4 12h3m4 0h9M4 17h9m4 0h3"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
+<dialog id="sync-dialog" class="picker-host-dialog" aria-labelledby="sync-title"><div class="dialog-scroll">
+ <div class="dialog-header"><h2 id="sync-title">設定唯讀 API</h2><button type="button" class="close" data-close="sync-dialog" aria-label="關閉同步設定">×</button></div>
+ <p class="dialog-lead">網站只支援 API，沒有 SMS 網頁自動備援。儲存 Key 後，開啟網站會自動嘗試同步；失敗會保留舊資料。</p><p class="dialog-status" role="status" hidden></p>
+ <div class="field-grid"><div class="field"><label for="capture-from">功課載入起始日期</label><input id="capture-from" type="date"></div><div class="field"><label for="capture-month">小測月份</label><input id="capture-month" type="month"></div></div>
+ <label for="api-token" class="sync-label">學校 API Key</label><input id="api-token" type="password" autocomplete="off" spellcheck="false" placeholder="只輸入 Key，不加 Bearer" aria-describedby="api-key-status api-key-note">
+ <div class="api-key-actions"><p id="api-key-status" role="status" aria-live="polite">尚未設定。</p><div><button id="save-api-key" type="button" class="button secondary">儲存／更換</button><button id="delete-api-key" type="button" class="button secondary">刪除 Key</button></div></div>
+ <p id="api-key-note" class="fine">Key 以明文保存在此瀏覽器；請勿在共用裝置儲存。</p>
+ <label class="checkline"><input id="api-with-quiz" type="checkbox" checked>同時讀取所選月份的小測</label>
+ <div class="info-box"><strong>Key 及資料會經 Vercel 傳送至學校。</strong><p>程式不刻意記錄；Vercel 及學校可能保留連線紀錄。</p></div>
+ <p class="fine">API 資料可能不完整；個人留堂請看 SMS 原頁。網站及電腦插件不會共用資料。</p>
+ <div class="dialog-actions"><button class="button secondary" type="button" data-close="sync-dialog">稍後設定</button><button id="api-sync" type="button" class="button primary">讀取並預覽</button></div>
+</div></dialog>
+<dialog id="calendar-event-dialog" aria-labelledby="calendar-event-title"><div class="dialog-header"><h2 id="calendar-event-title">詳情</h2><button class="close" type="button" data-close="calendar-event-dialog" aria-label="關閉詳情">×</button></div><div id="calendar-event-body"></div></dialog>
+<dialog id="preview-dialog" aria-labelledby="preview-title"><div class="dialog-header"><h2 id="preview-title">確認資料</h2><button class="close" type="button" data-close="preview-dialog" aria-label="關閉資料預覽">×</button></div><p class="dialog-lead" id="preview-description"></p><div id="preview-meta" class="preview-meta"></div><div id="preview-list" class="preview-list"></div><p class="fine">請確認資料屬於自己，並與 SMS 原頁核對。</p><div class="dialog-actions"><button id="cancel-preview" class="button secondary" type="button" data-close="preview-dialog">取消</button><button id="confirm-preview" class="button primary" type="button">確認更新</button></div></dialog>
+<dialog id="about-dialog" class="picker-host-dialog settings-panel" aria-labelledby="about-title"><div class="dialog-scroll">
+ <div class="dialog-header settings-header"><h2 id="about-title">Better.SMS 設定</h2><button class="close" type="button" data-close="about-dialog" aria-label="關閉設定">×</button></div>
+ <div class="settings-content">
+  <div class="settings-intro"><img src="data:image/png;base64,/*__ICON128__*/" alt=""><span><strong>Better.SMS Website</strong><small>本機資料及唯讀 API</small></span></div>
+  <fieldset><legend>同步方式</legend><p class="fine">唯讀 API；本網站不能使用 SMS 網頁備援。個人留堂請到 SMS 原頁。</p><button id="manage-api" type="button" class="button secondary">管理 API Key 及日期</button></fieldset>
+  <hr><div class="tutorial-replay-row"><div class="tutorial-replay-copy"><strong>新手教程</strong><small>認識介面，隨時可以重看。</small></div><button id="tutorial-replay" class="button secondary" type="button">重看新手教程</button></div><hr>
+  <fieldset class="motion-settings"><legend>動態效果</legend>
+   <label class="low-performance-choice" for="low-performance"><input id="low-performance" type="checkbox" aria-describedby="low-performance-help"><span><strong>低性能模式</strong><small id="low-performance-help">暫停介面動態，保留玻璃外觀及原有設定。</small></span></label>
+   <div class="motion-settings-grid"><div class="field"><label for="motion-style">分頁效果</label><select id="motion-style"><option value="glass">液態玻璃</option><option value="slide">左右滑動</option><option value="fade">柔和淡入</option><option value="off">關閉</option></select></div><div class="motion-speed-control" id="motion-speed-control"><label for="motion-speed">速度 <span id="motion-speed-value">中</span></label><input type="range" id="motion-speed" min="0" max="2" step="1" value="1" aria-valuetext="中"><div class="motion-speed-marks" aria-hidden="true"><span>慢</span><span>中</span><span>快</span></div></div></div>
+   <div class="motion-preview-row"><div id="motion-preview-frame" class="motion-preview-frame" aria-hidden="true"><div id="motion-preview-card" class="motion-preview-card"><span class="motion-preview-dot"></span><span>頁面預覽</span></div></div><button id="motion-preview-button" class="button secondary" type="button">預覽</button></div><p id="motion-status" class="motion-status" aria-live="polite"></p>
+  </fieldset>
+  <hr><fieldset><legend>外觀模式</legend><button id="theme-button" class="button secondary" type="button" aria-label="切換深淺色">☾</button></fieldset>
+  <hr><fieldset><legend>功課與提醒的顯示方式</legend><label class="layout-choice"><input type="radio" name="view-mode" value="tabs"><span><strong>頁籤模式</strong><small>切換查看功課或提醒</small></span></label><label class="layout-choice"><input type="radio" name="view-mode" value="stacked"><span><strong>上下分區</strong><small>同時顯示兩個清單</small></span></label></fieldset>
+  <hr><details class="dev-tools"><summary>🛠 開發者模式</summary><div><label class="checkline"><input id="dev-mode-toggle" type="checkbox">顯示本次同步診斷</label><p class="fine">診斷不包括 Key、功課或提醒內容。</p><pre id="dev-diagnostics" hidden>尚未同步。</pre><button id="dev-copy" type="button" class="button secondary" hidden>複製診斷資料</button><span id="dev-message" role="status"></span></div></details>
+  <hr><div class="data-heading"><h3>資料管理</h3><p class="dialog-lead">資料保存在此裝置；清除後不能還原。</p></div><p class="dialog-status" role="status" hidden></p><div class="button-row"><button id="export-backup" type="button" class="button secondary">下載資料副本</button><button id="clear-data" type="button" class="button danger">清除此裝置資料</button></div><p class="fine">副本可能含私人紀錄，不能匯入或還原本版；請妥善保管。</p>
+ </div>
+</div></dialog>
+<div id="tutorial-notice" class="tutorial-notice" role="status" hidden></div>
+<div id="tutorial-layer" class="tutorial-layer no-spotlight" hidden><div id="tutorial-spotlight" class="tutorial-spotlight" aria-hidden="true" hidden></div><section id="tutorial-card" class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-description" tabindex="-1"><div class="tutorial-main"><div class="tutorial-eyebrow"><div class="tutorial-brand"><span class="tutorial-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10 3.7 3.7 7.3-7.3"/></svg></span> BETTER.SMS 新手教程</div><span id="tutorial-progress" class="tutorial-progress"></span></div><div aria-live="polite" aria-atomic="true"><h3 id="tutorial-title"></h3><p id="tutorial-description" class="tutorial-description"></p><p id="tutorial-hint" class="tutorial-hint"></p></div><div id="tutorial-example" class="tutorial-example" hidden><div class="tutorial-example-tag">虛構示例 · 只在這裏練習</div><label><input id="tutorial-demo-check" type="checkbox"> <span>示例功課：閱讀練習</span></label><p>這個勾選只存在於教程內，不會更改真實紀錄。</p></div></div><div class="tutorial-footer"><button id="tutorial-skip" class="tutorial-skip" type="button">跳過教程</button><span class="tutorial-footer-spacer"></span><button id="tutorial-previous" type="button">上一步</button><button id="tutorial-next" class="tutorial-next" type="button">下一步</button></div></section></div>
+<script>/*__LIBRARIES__*/</script>
+<script>window.BETTERSMS_TRUSTED_ORIGINS=/*__TRUSTED_ORIGINS__*/;</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

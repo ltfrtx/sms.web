@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><link rel="icon" type="image/png" sizes="128x128" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>Better.SMS · iPad</title><style>body{margin:0;background:#f3f8fb;color:#234f63;font:16px/1.7 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:500px;margin:12vh auto;padding:28px;background:#fff;border:1px solid #deedf3;border-radius:18px}small{color:#6f929f}a{color:#247f9e}@media(max-width:540px){main{margin:8vh 14px;padding:20px}}</style></head><body><main><strong>Better.SMS · iPad</strong><p id="load-status">正在載入並檢查網站程式…</p><small id="load-help">此步驟只下載網站程式，不會上載功課或權杖。</small></main><script>
+(async()=>{
+ const allowed=["https://bettersms-ipad-study-8c42.vercel.app", "http://127.0.0.1:4173", "http://localhost:4173"];
+ const expected='56e27a929231e011b59a518a880dc4123e2b97b8b8cddd0946b70570d6faa70f';
+ try{
+  if(!allowed.includes(location.origin))throw Error('網址不在信任清單內。');
+  const response=await fetch('/_static-v2',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('網站程式暫時無法下載。');
+  const bytes=await response.arrayBuffer();if(bytes.byteLength!==395164)throw Error('網站程式大小與版本不符。');
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const actual=[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');
+  if(actual!==expected)throw Error('網站程式驗證不符，已停止載入。');
+  const html=new TextDecoder('utf-8',{fatal:true}).decode(bytes);document.open();document.write(html);document.close();
+ }catch(error){document.getElementById('load-status').textContent='未能載入：'+String(error&&error.message||'請稍後再試。');document.getElementById('load-help').textContent='尚未輸入或傳送任何功課資料。請檢查網絡後重新整理。';}
+})();
+</script></body></html>
